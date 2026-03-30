@@ -1,18 +1,19 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { TrendingUp, AlertTriangle, ChevronRight } from "lucide-react";
+import indonesiaLandscape from "@/assets/indonesia-landscape.jpg";
 
 const leftItems = [
+  "A large and expanding consumer base",
+  "Rapid digital transformation",
+  "Increasing investment inflows",
   "Southeast Asia's largest economy",
-  "270M+ population, growing middle class",
-  "Abundant natural resources",
-  "Accelerating digital transformation",
 ];
 
 const rightItems = [
-  "Multi-layered regulatory framework",
-  "Diverse cultural & political landscape",
-  "Infrastructure gaps across regions",
+  "Fragmented market conditions",
+  "Evolving regulatory frameworks",
+  "Sector-specific risks and uncertainties",
   "Opaque market data & local dynamics",
 ];
 
@@ -34,16 +35,43 @@ const OpportunitySection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="heading-lg mb-16"
+          className="heading-lg mb-8"
         >
-          Indonesia: Opportunity vs Complexity
+          Indonesia: High Potential, High Complexity
         </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="body-lg mb-16 max-w-2xl"
+        >
+          Indonesia stands at the center of regional economic growth — a market where opportunity is significant,
+          but clarity is limited.
+        </motion.p>
+
+        {/* Full-width image */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="mb-16 relative overflow-hidden"
+        >
+          <img
+            src={indonesiaLandscape}
+            alt="Indonesian landscape and infrastructure"
+            className="w-full h-[250px] md:h-[350px] object-cover"
+            loading="lazy"
+            width={1024}
+            height={1024}
+          />
+          <div className="absolute inset-0 bg-primary/10" />
+        </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 md:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div className="flex items-center gap-3 mb-8">
               <TrendingUp size={20} className="text-primary" />
@@ -62,7 +90,7 @@ const OpportunitySection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
           >
             <div className="flex items-center gap-3 mb-8">
               <AlertTriangle size={20} className="text-muted-foreground" />

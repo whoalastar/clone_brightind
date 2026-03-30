@@ -6,17 +6,20 @@ const services = [
   {
     number: "01",
     title: "Intelligence",
-    desc: "Market research, competitive mapping, and data-driven analysis for informed decision-making.",
+    subtitle: "A. Intelligence",
+    desc: "Consumer & Market Intelligence, Country & Industry Analysis — the foundational insight required to assess opportunities and market dynamics.",
   },
   {
     number: "02",
     title: "Strategy",
-    desc: "Entry strategies, partnership evaluation, and long-term positioning in the Indonesian market.",
+    subtitle: "B. Strategy",
+    desc: "Market Entry Strategy, Business Strategy & Growth Advisory — alignment between market realities and strategic direction.",
   },
   {
     number: "03",
     title: "Investment Support",
-    desc: "Due diligence, financial modeling support, and regulatory navigation for investment execution.",
+    subtitle: "C. Investment Support",
+    desc: "Investment Due Diligence, Forecasting & Scenario Analysis, Policy & Regulatory Analysis — reducing uncertainty and strengthening decision confidence.",
   },
 ];
 
