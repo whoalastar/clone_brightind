@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send } from "lucide-react";
+import { Send, MapPin, Phone, Mail } from "lucide-react";
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -31,11 +31,36 @@ const ContactSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="body-lg"
+              className="body-lg mb-10"
             >
               Whether you're exploring Indonesia for the first time or deepening an existing position,
               we're here to provide the clarity you need.
             </motion.p>
+
+            {/* Office info */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="space-y-5 border-t border-border pt-8"
+            >
+              <div className="flex items-start gap-4">
+                <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
+                <p className="body-md text-sm">
+                  Menara Thamrin, Suite 505, 5th Floor<br />
+                  Jl. M.H. Thamrin Kav. 3<br />
+                  Menteng, Central Jakarta 10250, Indonesia
+                </p>
+              </div>
+              <div className="flex items-center gap-4">
+                <Phone size={18} className="text-primary flex-shrink-0" />
+                <p className="body-md text-sm">+62 21 2302800 / +62 21 3150795</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <Mail size={18} className="text-primary flex-shrink-0" />
+                <p className="body-md text-sm">suanning@bright-consulting.co.id</p>
+              </div>
+            </motion.div>
           </div>
 
           <motion.form
