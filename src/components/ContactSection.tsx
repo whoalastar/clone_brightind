@@ -1,123 +1,186 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Send, MapPin, Phone, Mail } from "lucide-react";
+import { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection } from "@/hooks/useGsap";
 
 const ContactSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const [submitted, setSubmitted] = useState(false);
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
 
   return (
-    <section id="contact" className="section-spacing" ref={ref}>
-      <div className="section-container">
-        <div className="grid md:grid-cols-2 gap-16 md:gap-24">
-          <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              className="label-text mb-6"
-            >
-              Contact
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="heading-lg mb-8"
-            >
-              Let's Discuss Your Objectives
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="body-lg mb-10"
-            >
-              Whether you're exploring Indonesia for the first time or deepening an existing position,
-              we're here to provide the clarity you need.
-            </motion.p>
-
-            {/* Office info */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="space-y-5 border-t border-border pt-8"
-            >
-              <div className="flex items-start gap-4">
-                <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
-                <p className="body-md text-sm">
-                  Menara Thamrin, Suite 505, 5th Floor<br />
-                  Jl. M.H. Thamrin Kav. 3<br />
-                  Menteng, Central Jakarta 10250, Indonesia
-                </p>
-              </div>
-              <div className="flex items-center gap-4">
-                <Phone size={18} className="text-primary flex-shrink-0" />
-                <p className="body-md text-sm">+62 21 2302800 / +62 21 3150795</p>
-              </div>
-              <div className="flex items-center gap-4">
-                <Mail size={18} className="text-primary flex-shrink-0" />
-                <p className="body-md text-sm">suanning@bright-consulting.co.id</p>
-              </div>
-            </motion.div>
+    <section
+      id="contact"
+      className="ftco-section contact-section"
+      ref={sectionRef as React.RefObject<HTMLElement>}
+    >
+      <div className="container">
+        <div className="row justify-content-center mb-5">
+          <div
+            className="col-md-8 text-center heading-section ftco-animate"
+            data-gsap="fade-up"
+          >
+            <span className="subheading">{t.contact.subheading}</span>
+            <h2 className="mb-4">{t.contact.title}</h2>
+            <p>{t.contact.desc}</p>
           </div>
-
-          <motion.form
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
-            onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
+        </div>
+        <div className="row d-flex mb-5 contact-info">
+          <div className="col-md-4 d-flex" data-gsap="fade-up" data-delay="0">
+            <div
+              className="bg-light d-flex align-self-stretch box p-4 ftco-animate"
+              style={{ width: "100%" }}
+            >
+              <p>
+                <span
+                  className="icon-map-marker"
+                  style={{ fontSize: "24px", color: "#3e64ff" }}
+                ></span>
+                <br />
+                <strong>{t.contact.address}</strong>
+                <br />
+                Jl. Gajah Mada No 174, Keagungan, Kec. Taman Sari, Kota Adm.
+                Jakarta Barat, Provinsi DKI Jakarta 11130
+              </p>
+            </div>
+          </div>
+          <div
+            className="col-md-4 d-flex"
+            data-gsap="fade-up"
+            data-delay="0.15"
+          >
+            <div
+              className="bg-light d-flex align-self-stretch box p-4 ftco-animate"
+              style={{ width: "100%" }}
+            >
+              <p>
+                <span
+                  className="icon-phone"
+                  style={{ fontSize: "24px", color: "#3e64ff" }}
+                ></span>
+                <br />
+                <strong>{t.contact.phone}</strong>
+                <br />
+                <a
+                  href="https://wa.me/62895616990704"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +62 895-6169-90704
+                </a>
+              </p>
+            </div>
+          </div>
+          <div className="col-md-4 d-flex" data-gsap="fade-up" data-delay="0.3">
+            <div
+              className="bg-light d-flex align-self-stretch box p-4 ftco-animate"
+              style={{ width: "100%" }}
+            >
+              <p>
+                <span
+                  className="icon-envelope"
+                  style={{ fontSize: "24px", color: "#3e64ff" }}
+                ></span>
+                <br />
+                <strong>{t.contact.email}</strong>
+                <br />
+                <a href="mailto:advisory@brightindonesiaconsulting.com">
+                  advisory@brightindonesiaconsulting.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="row block-9">
+          <div
+            className="col-md-6 order-md-last d-flex"
+            data-gsap="fade-left"
+            data-delay="0.2"
           >
             {submitted ? (
-              <div className="py-16 text-center">
-                <p className="heading-sm text-primary mb-2">Thank you.</p>
-                <p className="body-md">We'll be in touch shortly.</p>
+              <div className="bg-light p-5 contact-form d-flex align-items-center justify-content-center w-100">
+                <div className="text-center">
+                  <h3 style={{ color: "#3e64ff" }}>{t.contact.thankYou}</h3>
+                  <p>{t.contact.inTouch}</p>
+                </div>
               </div>
             ) : (
-              <>
-                <div>
-                  <label className="label-text block mb-2">Name</label>
+              <form
+                className="bg-light p-5 contact-form"
+                style={{ width: "100%" }}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const name = formData.get("name");
+                  const email = formData.get("email");
+                  const subject = formData.get("subject");
+                  const message = formData.get("message");
+
+                  const whatsappMessage = `Hello Bright Indonesia Consulting,%0A%0AName: ${name}%0AEmail: ${email}%0ASubject: ${subject}%0AMessage: ${message}`;
+                  window.open(
+                    `https://wa.me/62895616990704?text=${whatsappMessage}`,
+                    "_blank",
+                  );
+                  setSubmitted(true);
+                }}
+              >
+                <div className="form-group">
                   <input
                     type="text"
+                    name="name"
+                    className="form-control"
+                    placeholder={t.contact.yourName}
                     required
-                    className="w-full border-b border-border bg-transparent py-3 font-sans text-foreground placeholder:text-muted-foreground/40
-                               focus:outline-none focus:border-primary transition-colors duration-300"
-                    placeholder="Your name"
                   />
                 </div>
-                <div>
-                  <label className="label-text block mb-2">Email</label>
+                <div className="form-group">
                   <input
                     type="email"
+                    name="email"
+                    className="form-control"
+                    placeholder={t.contact.yourEmail}
                     required
-                    className="w-full border-b border-border bg-transparent py-3 font-sans text-foreground placeholder:text-muted-foreground/40
-                               focus:outline-none focus:border-primary transition-colors duration-300"
-                    placeholder="your@email.com"
                   />
                 </div>
-                <div>
-                  <label className="label-text block mb-2">Message</label>
+                <div className="form-group">
+                  <input
+                    type="text"
+                    name="subject"
+                    className="form-control"
+                    placeholder={t.contact.subject}
+                  />
+                </div>
+                <div className="form-group">
                   <textarea
-                    rows={4}
+                    name="message"
+                    cols={30}
+                    rows={7}
+                    className="form-control"
+                    placeholder={t.contact.message}
                     required
-                    className="w-full border-b border-border bg-transparent py-3 font-sans text-foreground placeholder:text-muted-foreground/40
-                               focus:outline-none focus:border-primary transition-colors duration-300 resize-none"
-                    placeholder="Tell us about your objectives"
+                  ></textarea>
+                </div>
+                <div className="form-group">
+                  <input
+                    type="submit"
+                    value={t.contact.sendMessage}
+                    className="btn btn-primary py-3 px-5"
                   />
                 </div>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-3 px-8 py-4 border border-primary text-primary label-text
-                             hover:bg-primary hover:text-primary-foreground transition-all duration-500 group mt-4"
-                >
-                  Send Message
-                  <Send size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-              </>
+              </form>
             )}
-          </motion.form>
+          </div>
+          <div className="col-md-6 d-flex" data-gsap="fade-right">
+            <div
+              className="ftco-animate"
+              style={{
+                width: "100%",
+                backgroundImage: "url(/template/images/bg_3.jpg)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                minHeight: "400px",
+              }}
+            ></div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,45 +1,130 @@
 import logo from "@/assets/logo.png";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection } from "@/hooks/useGsap";
 
 const Footer = () => {
-  return (
-    <footer className="bg-primary text-primary-foreground py-16 md:py-20">
-      <div className="section-container">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-10">
-          <div>
-            <img src={logo} alt="Bright Indonesia Consulting" className="h-8 brightness-0 invert mb-4" />
-            <p className="text-sm font-sans font-light text-primary-foreground/60 max-w-xs">
-              Investment-focused research and strategic advisory in Indonesia.
-            </p>
-            <p className="text-xs font-sans text-primary-foreground/40 mt-4">
-              Menara Thamrin, Suite 505, 5th Floor<br />
-              Jl. M.H. Thamrin Kav. 3, Menteng<br />
-              Central Jakarta 10250, Indonesia
-            </p>
-          </div>
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
 
-          <div className="flex gap-12 md:gap-16">
-            <div className="space-y-3">
-              <p className="text-xs font-sans font-medium uppercase tracking-[0.2em] text-primary-foreground/40">Navigate</p>
-              <a href="#executive-summary" className="block text-sm font-sans text-primary-foreground/70 hover:text-primary-foreground transition-colors">About</a>
-              <a href="#services" className="block text-sm font-sans text-primary-foreground/70 hover:text-primary-foreground transition-colors">Services</a>
-              <a href="#approach" className="block text-sm font-sans text-primary-foreground/70 hover:text-primary-foreground transition-colors">Approach</a>
-              <a href="#contact" className="block text-sm font-sans text-primary-foreground/70 hover:text-primary-foreground transition-colors">Contact</a>
+  return (
+    <footer className="ftco-footer ftco-bg-dark ftco-section" ref={sectionRef}>
+      <div className="container">
+        <div className="row mb-5">
+          <div className="col-md" data-gsap="fade-up" data-delay="0">
+            <div className="ftco-footer-widget mb-4">
+              <h2 className="ftco-heading-2">
+                <img
+                  src={logo}
+                  alt="Bright Indonesia Consulting"
+                  style={{ height: "32px", filter: "brightness(0) invert(1)" }}
+                />
+              </h2>
+              <p>{t.footer.desc}</p>
             </div>
-            <div className="space-y-3">
-              <p className="text-xs font-sans font-medium uppercase tracking-[0.2em] text-primary-foreground/40">Contact</p>
-              <p className="text-sm font-sans text-primary-foreground/70">+62 21 2302800</p>
-              <p className="text-sm font-sans text-primary-foreground/70">suanning@bright-consulting.co.id</p>
+          </div>
+          <div className="col-md" data-gsap="fade-up" data-delay="0.1">
+            <div className="ftco-footer-widget mb-4 ml-md-5">
+              <h2 className="ftco-heading-2">{t.footer.quickLinks}</h2>
+              <ul className="list-unstyled">
+                <li>
+                  <a href="#executive-summary">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.about}
+                  </a>
+                </li>
+                <li>
+                  <a href="#services">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.services}
+                  </a>
+                </li>
+                <li>
+                  <a href="#approach">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.approach}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.contact}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="col-md" data-gsap="fade-up" data-delay="0.2">
+            <div className="ftco-footer-widget mb-4">
+              <h2 className="ftco-heading-2">{t.footer.servicesTitle}</h2>
+              <ul className="list-unstyled">
+                <li>
+                  <a href="#services">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.marketIntelligence}
+                  </a>
+                </li>
+                <li>
+                  <a href="#services">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.strategicAdvisory}
+                  </a>
+                </li>
+                <li>
+                  <a href="#services">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.investmentSupport}
+                  </a>
+                </li>
+                <li>
+                  <a href="#services">
+                    <span className="ion-ios-arrow-round-forward mr-2"></span>
+                    {t.footer.dueDiligence}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="col-md" data-gsap="fade-up" data-delay="0.3">
+            <div className="ftco-footer-widget mb-4">
+              <h2 className="ftco-heading-2">{t.footer.haveAQuestion}</h2>
+              <div className="block-23 mb-3">
+                <ul>
+                  <li>
+                    <span className="icon icon-map-marker"></span>
+                    <span className="text">
+                      Jl. Gajah Mada No 174, Keagungan, Kec. Taman Sari, Kota
+                      Adm. Jakarta Barat, DKI Jakarta 11130
+                    </span>
+                  </li>
+                  <li>
+                    <a
+                      href="https://wa.me/62895616990704"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="icon icon-phone"></span>
+                      <span className="text">+62 895-6169-90704</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="mailto:advisory@brightindonesiaconsulting.com">
+                      <span className="icon icon-envelope"></span>
+                      <span className="text">
+                        advisory@brightindonesiaconsulting.com
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-
-        <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs font-sans text-primary-foreground/40">
-            © {new Date().getFullYear()} Bright Indonesia Consulting. All rights reserved.
-          </p>
-          <p className="text-xs font-sans text-primary-foreground/30">
-            No part of this document may be reproduced without prior written permission.
-          </p>
+        <div className="row">
+          <div className="col-md-12 text-center">
+            <p>
+              &copy; {new Date().getFullYear()} {t.footer.copyright}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

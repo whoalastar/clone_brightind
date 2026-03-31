@@ -1,73 +1,87 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection } from "@/hooks/useGsap";
 
-const services = [
-  {
-    number: "01",
-    title: "Intelligence",
-    subtitle: "A. Intelligence",
-    desc: "Consumer & Market Intelligence, Country & Industry Analysis — the foundational insight required to assess opportunities and market dynamics.",
-  },
-  {
-    number: "02",
-    title: "Strategy",
-    subtitle: "B. Strategy",
-    desc: "Market Entry Strategy, Business Strategy & Growth Advisory — alignment between market realities and strategic direction.",
-  },
-  {
-    number: "03",
-    title: "Investment Support",
-    subtitle: "C. Investment Support",
-    desc: "Investment Due Diligence, Forecasting & Scenario Analysis, Policy & Regulatory Analysis — reducing uncertainty and strengthening decision confidence.",
-  },
+const icons = [
+  "flaticon-analysis",
+  "flaticon-money",
+  "flaticon-search-engine",
+  "flaticon-collaboration",
+  "flaticon-rating",
+  "flaticon-insurance",
+];
+
+const images = [
+  "/template/images/project-2.jpg",
+  "/template/images/project-3.jpg",
+  "/template/images/project-4.jpg",
+  "/template/images/project-5.jpg",
+  "/template/images/project-6.jpg",
+  "/template/images/project-1.jpg",
 ];
 
 const ServicesSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [activeService, setActiveService] = useState(0);
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
 
   return (
-    <section id="services" className="section-spacing" ref={ref}>
-      <div className="section-container">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          className="label-text mb-6"
-        >
-          Services
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="heading-lg mb-20"
-        >
-          What We Do
-        </motion.h2>
-
-        <div className="space-y-0">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.number}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.3 + i * 0.15 }}
-              className="group border-t border-border py-10 md:py-14 flex flex-col md:flex-row md:items-center gap-6 md:gap-12 cursor-pointer
-                         hover:pl-4 transition-all duration-500"
-            >
-              <span className="label-text text-muted-foreground/50 font-mono">{s.number}</span>
-              <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif font-600 text-foreground group-hover:text-primary transition-colors duration-500">
-                {s.title}
-              </h3>
-              <p className="body-md max-w-md md:ml-auto">{s.desc}</p>
-              <ArrowRight
-                size={20}
-                className="text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 hidden md:block"
-              />
-            </motion.div>
-          ))}
-          <div className="border-t border-border" />
+    <section
+      className="ftco-section ftco-no-pt"
+      id="services"
+      ref={sectionRef as React.RefObject<HTMLElement>}
+    >
+      <div className="container">
+        <div className="row justify-content-center mb-5">
+          <div
+            className="col-md-8 text-center heading-section ftco-animate"
+            data-gsap="fade-up"
+          >
+            <span className="subheading">{t.services.subheading}</span>
+            <h2 className="mb-4">{t.services.title}</h2>
+            <p>{t.services.desc}</p>
+          </div>
+        </div>
+        <div className="row tabulation mt-4 ftco-animate">
+          <div className="col-md-4" data-gsap="fade-right">
+            <ul className="nav nav-pills nav-fill d-md-flex d-block flex-column">
+              {t.services.items.map((s, i) => (
+                <li className="nav-item text-left" key={i}>
+                  <button
+                    className={`nav-link py-4 w-100 text-left service-tab-link${i === activeService ? " active" : ""}`}
+                    onClick={() => setActiveService(i)}
+                    style={{ textAlign: "left" }}
+                  >
+                    <span className={`${icons[i]} mr-2`}></span> {s.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-md-8" data-gsap="fade-left" data-delay="0.2">
+            <div className="tab-content">
+              <div
+                className="tab-pane container p-0 active"
+                style={{ display: "block" }}
+              >
+                <div
+                  className="img"
+                  style={{
+                    backgroundImage: `url(${images[activeService]})`,
+                    width: "100%",
+                    height: "400px",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    marginBottom: "20px",
+                  }}
+                ></div>
+                <h3>
+                  <a href="#contact">{t.services.items[activeService].title}</a>
+                </h3>
+                <p>{t.services.items[activeService].desc}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

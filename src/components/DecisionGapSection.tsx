@@ -1,68 +1,122 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-const gaps = [
-  { current: "Fragmented data from multiple sources", ideal: "Unified intelligence framework" },
-  { current: "Reactive decision-making", ideal: "Proactive strategic positioning" },
-  { current: "Generic market reports", ideal: "Tailored investment insights" },
-  { current: "Surface-level regulatory review", ideal: "Deep structural analysis" },
-];
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection } from "@/hooks/useGsap";
 
 const DecisionGapSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
 
   return (
-    <section className="section-spacing" ref={ref}>
-      <div className="section-container">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          className="label-text mb-6"
-        >
-          The Challenge
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="heading-lg mb-16"
-        >
-          The Decision‑Making Gap
-        </motion.h2>
-
-        <div className="grid md:grid-cols-2 gap-0 border border-border">
-          <div className="p-8 md:p-10 border-b md:border-b-0 md:border-r border-border">
-            <p className="label-text text-muted-foreground mb-8">What Is Happening</p>
-            <ul className="space-y-6">
-              {gaps.map((g, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
-                  className="body-md"
-                >
-                  {g.current}
-                </motion.li>
-              ))}
-            </ul>
+    <section
+      className="ftco-section"
+      style={{ background: "#f8f9fa" }}
+      ref={sectionRef as React.RefObject<HTMLElement>}
+    >
+      <div className="container">
+        <div className="row justify-content-center mb-5">
+          <div
+            className="col-md-8 text-center heading-section ftco-animate"
+            data-gsap="fade-up"
+          >
+            <span className="subheading">{t.decisionGap.subheading}</span>
+            <h2 className="mb-4">{t.decisionGap.title}</h2>
+            <p>{t.decisionGap.desc}</p>
           </div>
-          <div className="p-8 md:p-10 bg-primary text-primary-foreground">
-            <p className="label-text text-primary-foreground/60 mb-8">What Should Be Done</p>
-            <ul className="space-y-6">
-              {gaps.map((g, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
-                  className="text-base font-sans font-light leading-relaxed text-primary-foreground/90"
+        </div>
+        <div className="row">
+          <div className="col-md-6 mb-4" data-gsap="fade-right">
+            <div
+              className="bg-white p-4 p-md-5 h-100"
+              style={{ border: "1px solid #eee" }}
+            >
+              <h4
+                className="mb-4"
+                style={{
+                  color: "#999",
+                  fontWeight: 600,
+                  fontSize: "14px",
+                  textTransform: "uppercase",
+                  letterSpacing: "1px",
+                }}
+              >
+                {t.decisionGap.whatIsHappening}
+              </h4>
+              <ul style={{ listStyle: "none", padding: 0 }}>
+                {t.decisionGap.gaps.map((g, i) => (
+                  <li key={i} className="mb-3 d-flex align-items-start">
+                    <span
+                      className="ion-ios-close-circle mr-3"
+                      style={{
+                        color: "#dc3545",
+                        fontSize: "20px",
+                        marginTop: "2px",
+                      }}
+                    ></span>
+                    <span style={{ color: "#666" }}>{g.current}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="col-md-6 mb-4" data-gsap="fade-left" data-delay="0.2">
+            <div
+              className="p-4 p-md-5 h-100"
+              style={{
+                background: "#3e64ff",
+                color: "#fff",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <img
+                src="/template/images/bg_5.jpg"
+                alt=""
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  mixBlendMode: "overlay",
+                  opacity: 0.3,
+                }}
+              />
+              <div style={{ position: "relative", zIndex: 1 }}>
+                <h4
+                  className="mb-4"
+                  style={{
+                    color: "rgba(255,255,255,0.6)",
+                    fontWeight: 600,
+                    fontSize: "14px",
+                    textTransform: "uppercase",
+                    letterSpacing: "1px",
+                  }}
                 >
-                  {g.ideal}
-                </motion.li>
-              ))}
-            </ul>
+                  {t.decisionGap.whatShouldBeDone}
+                </h4>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  {t.decisionGap.gaps.map((g, i) => (
+                    <li key={i} className="mb-3 d-flex align-items-start">
+                      <span
+                        className="ion-ios-checkmark-circle mr-3"
+                        style={{
+                          color: "#fff",
+                          fontSize: "20px",
+                          marginTop: "2px",
+                        }}
+                      ></span>
+                      <span
+                        style={{
+                          color: "rgba(255,255,255,0.9)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {g.ideal}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>

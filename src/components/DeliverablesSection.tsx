@@ -1,63 +1,57 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { FileText, Presentation, LineChart, BookOpen, BarChart, FileCheck } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection } from "@/hooks/useGsap";
 
-const items = [
-  { icon: FileText, label: "Market & Investment Reports" },
-  { icon: FileCheck, label: "Due Diligence Reports" },
-  { icon: Presentation, label: "Market Entry Strategy Decks" },
-  { icon: BarChart, label: "Strategic Advisory Presentations" },
-  { icon: LineChart, label: "Forecasting & Scenario Models" },
-  { icon: BookOpen, label: "Policy & Regulatory Briefs" },
+const icons = [
+  "flaticon-analysis",
+  "flaticon-rating",
+  "flaticon-search-engine",
+  "flaticon-business",
+  "flaticon-money",
+  "flaticon-insurance",
 ];
 
 const DeliverablesSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
 
   return (
-    <section className="section-spacing" ref={ref}>
-      <div className="section-container">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          className="label-text mb-6"
-        >
-          Deliverables
-        </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="heading-lg mb-6"
-        >
-          What You Receive
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="body-lg mb-16 max-w-2xl"
-        >
-          Our outputs are designed to be decision-ready and boardroom-level. Each deliverable is structured to
-          provide clarity, reduce uncertainty, and support confident decision-making.
-        </motion.p>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-          {items.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 + i * 0.1 }}
-              className="border border-border p-8 md:p-10 text-center group hover:border-primary/30 transition-colors duration-500"
+    <section
+      className="ftco-section"
+      ref={sectionRef as React.RefObject<HTMLElement>}
+    >
+      <div className="container">
+        <div className="row justify-content-center mb-5">
+          <div
+            className="col-md-8 text-center heading-section ftco-animate"
+            data-gsap="fade-up"
+          >
+            <span className="subheading">{t.deliverables.subheading}</span>
+            <h2 className="mb-4">{t.deliverables.title}</h2>
+            <p>{t.deliverables.desc}</p>
+          </div>
+        </div>
+        <div className="row">
+          {t.deliverables.items.map((label, i) => (
+            <div
+              className="col-md-4 col-lg-4 mb-4"
+              key={i}
+              data-gsap="zoom-in"
+              data-delay={String(i * 0.1)}
             >
-              <item.icon
-                size={28}
-                className="mx-auto mb-5 text-primary transition-transform duration-300 group-hover:-translate-y-1"
-              />
-              <p className="label-text text-xs">{item.label}</p>
-            </motion.div>
+              <div
+                className="services-2 text-center ftco-animate"
+                style={{
+                  background: "#fff",
+                  border: "1px solid #eee",
+                  height: "100%",
+                }}
+              >
+                <div className="icon mb-3">
+                  <span className={icons[i]}></span>
+                </div>
+                <h3>{label}</h3>
+              </div>
+            </div>
           ))}
         </div>
       </div>

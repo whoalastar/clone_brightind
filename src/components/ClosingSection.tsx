@@ -1,53 +1,80 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import abstractArchitecture from "@/assets/abstract-architecture.jpg";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useGsapSection, useGsapParallax } from "@/hooks/useGsap";
 
 const ClosingSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
+  const sectionRef = useGsapSection();
+  const parallaxRef = useGsapParallax(0.3);
 
   return (
-    <section className="relative overflow-hidden" ref={ref}>
-      <div className="grid md:grid-cols-2 min-h-[400px]">
-        <div className="relative">
-          <img
-            src={abstractArchitecture}
-            alt="Modern architecture detail"
-            className="w-full h-full object-cover min-h-[300px]"
-            loading="lazy"
-            width={800}
-            height={1000}
-          />
-          <div className="absolute inset-0 bg-primary/20" />
-        </div>
-
-        <div className="bg-primary text-primary-foreground p-12 md:p-16 lg:p-20 flex items-center">
-          <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              className="text-xs md:text-sm font-sans font-medium uppercase tracking-[0.2em] text-primary-foreground/40 mb-6"
+    <section
+      className="ftco-intro"
+      style={{
+        backgroundImage: "url(/template/images/bg_3.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        position: "relative",
+      }}
+      ref={(el) => {
+        (sectionRef as React.MutableRefObject<HTMLElement | null>).current = el;
+        (parallaxRef as React.MutableRefObject<HTMLElement | null>).current =
+          el;
+      }}
+    >
+      <div
+        className="overlay"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: "rgba(0,0,0,0.7)",
+        }}
+      ></div>
+      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+        <div className="row justify-content-center">
+          <div className="col-md-9 text-center" style={{ padding: "80px 0" }}>
+            <h2
+              style={{
+                color: "#fff",
+                fontSize: "36px",
+                fontWeight: 700,
+                marginBottom: "20px",
+              }}
+              data-gsap="fade-up"
             >
-              Closing Statement
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="text-xl md:text-2xl font-serif font-400 leading-[1.5] text-primary-foreground/90"
+              {t.closing.title}
+            </h2>
+            <p
+              style={{
+                color: "rgba(255,255,255,0.8)",
+                fontSize: "18px",
+                lineHeight: 1.8,
+                marginBottom: "15px",
+              }}
+              data-gsap="fade-up"
+              data-delay="0.15"
             >
-              In an environment defined by complexity and uncertainty, the quality of decisions depends on the
-              quality of insight.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-base font-sans font-light leading-relaxed text-primary-foreground/60 mt-6"
+              {t.closing.text1}
+            </p>
+            <p
+              style={{
+                color: "rgba(255,255,255,0.6)",
+                fontSize: "16px",
+                lineHeight: 1.8,
+                marginBottom: "30px",
+              }}
+              data-gsap="fade-up"
+              data-delay="0.3"
             >
-              Bright Indonesia Consulting provides the clarity required to navigate Indonesia's evolving market,
-              enabling confident, informed, and strategic decisions.
-            </motion.p>
+              {t.closing.text2}
+            </p>
+            <p className="mb-0" data-gsap="zoom-in" data-delay="0.45">
+              <a href="#contact" className="btn btn-primary py-3 px-5">
+                {t.closing.cta}
+              </a>
+            </p>
           </div>
         </div>
       </div>
